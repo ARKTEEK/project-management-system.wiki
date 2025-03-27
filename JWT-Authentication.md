@@ -8,11 +8,9 @@ JWT is generated and validate by using [Java JWT](https://github.com/auth0/java-
 CLASS AuthService
   PRIVATE secretKey
 
-  // Initialize secret key after properties are injected
   FUNCTION initializeSecret() RETURNS VOID
     secretKey = encodedSecretKey
 
-  // Generate JWT token for the user
   FUNCTION generateToken(user: UserDto) RETURNS STRING
     RETURN JWT.create()
       .withSubject(user.getEmail())
@@ -22,7 +20,6 @@ CLASS AuthService
       .withClaim("role", user.getRole().name())
       .sign(secretKey)
 
-  // Get authentication details from JWT token
   FUNCTION getAuthentication(token: STRING) RETURNS Authentication
     decodedJWT = JWT.require(secretKey)
                     .withIssuer(authProperties.getIssuer())
