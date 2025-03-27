@@ -1,4 +1,4 @@
-### Project Management System
+# Project Management System
 
 Welcome to the **Project Management System** repository! This project was built during my 3-month internship, where I had the chance to develop a full-stack application. The system helps teams manage projects, track tasks, and manage users, with both a backend and frontend.
 
