@@ -1,14 +1,8 @@
-# Wiki Sidebar
+## Introduction
+- [Overview](Overview)
 
-## Pages
-- [Home](Home)
-- [Installation](Installation)
-- [Usage](Usage)
-- [API Documentation](API)
-
-## Additional Resources
-- [GitHub](https://github.com)
-- [Markdown Guide](https://www.markdownguide.org)
-
-## Community
-- [Discussions](https://github.com/your-repo/discussions)
+## What I learned
+- [REST APIs](REST API)
+- [JWT Authentication](JWT Authentication)
+- [Frontend Route Authorization](Frontend Route Authorization)
+- [Spring Data JPA, Mappings & Services](Spring Data JPA, Mappings & Services)
