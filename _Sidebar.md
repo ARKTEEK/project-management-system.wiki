@@ -17,4 +17,6 @@
 
 - [[Frontend Route Authorization|Frontend Route Authorization]]
 
+- [[React Components|React Components]]
+
 - [[Spring Data JPA, Mappings & Services|Spring Data JPA, Mappings & Services]]
