@@ -1,5 +1,6 @@
 ## Introduction
-- [Overview](Overview)
+- [[Overview|Overview]]
+- [[Showcase|Showcase]]
 
 ## What I learned
 - [[REST APIs|REST API]]
