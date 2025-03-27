@@ -77,12 +77,13 @@ SERVICE UserService
 For mappings between models and dtos I used a [MapStruct](https://mapstruct.org/) dependency, which removed a lot of boilerplate code.
 ```TS
 // Mapper Interface to Convert User to UserDto
-MAPPER UserMapper
-  COMPONENT MODEL = "spring"
+ANNOTATION Mapper(componentModel = "spring")
+INTERFACE UserMapper
 
   // Map User entity to UserDto with attribute mapping
+  ANNOTATION Mapping(source "displayName", target "userName")
   FUNCTION userToUserDto(user: User) RETURNS UserDto
-    MAP source "displayName" TO target "userName"
+    
 ```
 `@Mapping` annotation specifies how fields between the source object and target object should be mapped. `@Mapper(componentModel = "spring")` annotation is used to generate a Spring Bean, so we don't have to manually instantiate the implementation of the interface.
 
