@@ -14,8 +14,6 @@ FUNCTION ProtectedRoute(roles: LIST, redirectTo: STRING, element)
 
   // If user is authenticated and has proper role, return the protected element
   RETURN element
-}
-
 ```
 This component checks if a user is authenticated (isAuthenticated). If not - the user is redirected to the login page. If authenticated but the user's role doesn't match any of the allowed roles, they are redirected to the dashboard. If all conditions are satisfied, the protected content is displayed.
 
