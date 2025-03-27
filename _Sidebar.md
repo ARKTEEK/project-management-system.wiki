@@ -1,5 +1,6 @@
 # Table of Contents
 ## Introduction
+- [[Summary|Home]]
 - [[Overview|Overview]]
 - [[Showcase|Showcase]]
 
