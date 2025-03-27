@@ -1,3 +1,4 @@
+# Features
 The Project Management System is a private platform designed specifically for internal use by a company to manage its projects and client relationships. The system enables the company to oversee and assign projects to its client companies, track tasks, and manage users within both the company and client organizations.
 
 Key features of the application include:
@@ -17,3 +18,14 @@ Key features of the application include:
 - **Settings Page**: Admins have the ability to configure system settings, such as SMTP for email notifications and JWT settings for authentication management.
 
 ---
+# Technologies Used
+
+Here’s the stack that made everything work:
+
+- **Spring Boot**: A Java-based framework for building RESTful APIs and backend services. It was perfect for quickly setting up the backend and managing API requests.
+- **React**: A popular JavaScript library for building dynamic user interfaces. I used it to create a fast, responsive frontend.
+- **TypeScript**: A superset of JavaScript that adds static typing, which helped catch errors early and made the code more maintainable.
+- **JWT Authentication**: Secure user authentication with JSON Web Tokens (JWT) to handle user login and session management.
+- **Spring Data JPA**: A framework that simplifies database operations using Java Persistence API (JPA).
+- **MySQL**: A relational database to store project, task, and user data.
+- **Axios**: A promise-based HTTP client for making requests from the React frontend to the backend.
