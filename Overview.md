@@ -1,4 +1,3 @@
-## Overview
 The Project Management System is a private platform designed specifically for internal use by a company to manage its projects and client relationships. The system enables the company to oversee and assign projects to its client companies, track tasks, and manage users within both the company and client organizations.
 
 Key features of the application include:
