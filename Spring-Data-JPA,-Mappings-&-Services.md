@@ -2,20 +2,22 @@ Spring Data JPA played a crucial role in simplifying the database operations for
 
 ### User Model
 ```TS
-ENTITY User
-  TABLE "users"
+ANNOTATION Entity
+ANNOTATION TABLE "users"
+CLASS User
 
+  ANNOTATION Id
+  ANNOTATION GeneratedValue(strategy = GenerationType.IDENTITY)
   ATTRIBUTE id: LONG
-    PRIMARY KEY
     AUTO_INCREMENT
 
+  ANNOTATION Column(nullable = false, unique = true)
   ATTRIBUTE email: STRING
-    UNIQUE
-    NOT NULL
-
+  
+  ANNOTATION Column(nullable = false)
   ATTRIBUTE password: STRING
-    NOT NULL
 
+  ANNOTATION Column(nullable = false)
   ATTRIBUTE role: ENUM(Role)
 ```
 
@@ -26,6 +28,7 @@ The `@Entity` annotation shows that this class is a JPA entity, while `@Id` and 
 ### User Repository
 The `UserRepository extends JpaRepository`, which provides several pre-built methods to interact with the database. These methods include basic CRUD operations like save, findById, delete, and others. By extending JpaRepository, Spring Data JPA automatically generates the necessary SQL queries based on method names.
 ```TS
+ANNOTATION Repository
 INTERFACE UserRepository EXTENDS JpaRepository<User, LONG>
 
   // Find user by email
