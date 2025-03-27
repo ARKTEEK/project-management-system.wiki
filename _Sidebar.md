@@ -1,11 +1,20 @@
 # Table of Contents
 ## Introduction
+
 - [[Summary|Home]]
+
 - [[Overview|Overview]]
+
 - [[Showcase|Showcase]]
 
-## What I learned
+## About Project & Technologies
+
+- [[ProjectStructure|Structure]]
+
 - [[REST APIs|REST API]]
+
 - [[JWT Authentication|JWT Authentication]]
+
 - [[Frontend Route Authorization|Frontend Route Authorization]]
+
 - [[Spring Data JPA, Mappings & Services|Spring Data JPA, Mappings & Services]]
