@@ -24,8 +24,8 @@ FUNCTION create(data: CreateProjectDto) RETURNS ProjectDto
 ```
 ### Backend Pseudo-Code
 ```TS
-ANNOTATION @RestController
-ANNOTATION @RequestMapping("/projects")
+ANNOTATION RestController
+ANNOTATION RequestMapping("/projects")
 CLASS ProjectController
 
   PRIVATE projectService: ProjectService
