@@ -1,22 +1,19 @@
 To properly protect website pages from not authorized users, I implemented ProtectedRoutes function, which redirects users trying to access protected routes to `/login` page.
 ### ProtectedRoute Pseudo-Code
 ```TS
-function ProtectedRoute(roles = [], redirectTo = "/login", element) {
-  // Get user authentication status and role
+FUNCTION ProtectedRoute(roles: LIST, redirectTo: STRING, element)
   isAuthenticated, user = useUser()
 
-  // If the user is not authenticated, redirect to the login page
-  if (isAuthenticated is false) {
-    return Navigate to redirectTo
-  }
+  // Redirect to login if user is not authenticated
+  IF isAuthenticated IS FALSE
+    RETURN Navigate(redirectTo)
 
-  // If user role is not included in the allowed roles, redirect to dashboard
-  if (user.roles is not empty AND user.role is not in roles) {
-    return Navigate to "/dashboard"
-  }
+  // Redirect to dashboard if user role is not allowed
+  IF user.roles IS NOT EMPTY AND user.role IS NOT IN roles
+    RETURN Navigate("/dashboard")
 
-  // If all checks pass, render the element (the protected route)
-  return element
+  // If user is authenticated and has proper role, return the protected element
+  RETURN element
 }
 
 ```
@@ -26,61 +23,55 @@ This component checks if a user is authenticated (isAuthenticated). If not - the
 ### useUser & UserContext Pseudo-Code
 To provide authorized user object to children, we use `useUser`, which uses `UserContext` to get the user object.
 ```TS
-// Custom Hook to Access User Context
-function useUser() {
-  context = useContext(UserContext)  // Access User Context
-  if (context is undefined) throw Error("useUser must be used within a UserProvider")
-  return context  // Return user context
-}
 
-// User Context Properties (structure)
-interface UserContextProps {
-  user: UserDto or undefined
-  isAuthenticated: boolean
-  isLoading: boolean
-}
+// Custom Hook to Access User Context
+FUNCTION useUser() RETURNS UserContextProps
+  context = useContext(UserContext)
+  IF context IS UNDEFINED
+    THROW Error("useUser must be used within a UserProvider")
+  RETURN context
+
+// User Context Properties Structure
+STRUCTURE UserContextProps
+  user: UserDto OR UNDEFINED
+  isAuthenticated: BOOLEAN
+  isLoading: BOOLEAN
 
 // Create User Context
-const UserContext = createContext<UserContextProps or undefined>(undefined)
+CONST UserContext = createContext<UserContextProps OR UNDEFINED>(UNDEFINED)
 
 // UserProvider Component
-function UserProvider({ children }) {
-  user = useState(undefined)
+FUNCTION UserProvider(children)
+  user = useState(UNDEFINED)
   isAuthenticated = useState(AuthService.isAuthenticated())
-  isLoading = useState(true)
+  isLoading = useState(TRUE)
 
-  useEffect(() => {
-    async function initializeUser() {
-      token = AuthService.getAuthToken()  // Get auth token
-      if (token exists) {
-        try {
+  useEffect(() =>
+    FUNCTION initializeUser()
+      token = AuthService.getAuthToken()
+
+      IF token EXISTS
+        TRY
           decoded = jwtDecode(token)
-          isAuthenticated = true
-          user = await AuthService.login(decoded.sub, "password")
-          if (user exists) setUser(user)
-        } catch (error) {
-          setIsAuthenticated(false)
-          setUser(undefined)
-        }
-      } else {
-        setIsAuthenticated(false)
-        setUser(undefined)
-      }
-      setIsLoading(false)  // Done loading
-    }
+          isAuthenticated = TRUE
+          user = AuthService.login(decoded.sub, "password")
+
+          IF user EXISTS
+            setUser(user)
+        CATCH error
+          setIsAuthenticated(FALSE)
+          setUser(UNDEFINED)
+      ELSE
+        setIsAuthenticated(FALSE)
+        setUser(UNDEFINED)
+
+      setIsLoading(FALSE)  // Done loading
 
     initializeUser()
-  }, [])
-
-  if (isLoading) return "Loading..."  // Loading state
-
-  return (
-    <UserContext.Provider value={ { user, isAuthenticated, isLoading } }>
-      {children}  // Provide user context to children
-    </UserContext.Provider>
   )
-}
 
-export default UserContext
+  IF isLoading
+    RETURN "Loading..."
 
+  RETURN UserContext.Provider(value = { user, isAuthenticated, isLoading }, children)
 ```
