@@ -9,7 +9,7 @@
 
 ## About Project & Technologies
 
-- [[ProjectStructure|Structure]]
+- [[Project Structure|Structure]]
 
 - [[REST APIs|REST API]]
 
